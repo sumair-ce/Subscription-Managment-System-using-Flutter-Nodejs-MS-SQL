@@ -1,0 +1,386 @@
+CREATE TABLE admin(
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    name NVARCHAR(255) NOT NULL,
+    email NVARCHAR(255) NOT NULL,
+    password_hash NVARCHAR(255) NOT NULL,
+    created_at DATETIME DEFAULT GETDATE(),
+    CONSTRAINT UQ_users_email UNIQUE (email)
+);
+
+INSERT INTO admin (name, email, password_hash)
+VALUES 
+    ('Ahmed Khan', 'ahmed.khan@example.com', 'hashed_password_001'),
+    ('Fatima Noor', 'fatima.noor@example.com', 'hashed_password_002'),
+    ('Muhammad Ali', 'muhammad.ali@example.com', 'hashed_password_003'),
+    ('Ayesha Siddiqui', 'ayesha.siddiqui@example.com', 'hashed_password_004'),
+    ('Hassan Raza', 'hassan.raza@example.com', 'hashed_password_005'),
+    ('Zainab Malik', 'zainab.malik@example.com', 'hashed_password_006'),
+    ('Umar Farooq', 'umar.farooq@example.com', 'hashed_password_007'),
+    ('Maryam Iqbal', 'maryam.iqbal@example.com', 'hashed_password_008'),
+    ('Bilal Ahmed', 'bilal.ahmed@example.com', 'hashed_password_009'),
+    ('Sana Rehman', 'sana.rehman@example.com', 'hashed_password_010');
+
+
+
+
+
+------------------------------------------------------------------------------------
+
+
+CREATE TABLE user (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    name NVARCHAR(255) NOT NULL,
+    email NVARCHAR(255) NOT NULL,
+    password_hash NVARCHAR(255) NOT NULL,
+    created_at DATETIME DEFAULT GETDATE(),
+    CONSTRAINT UQ_users_email UNIQUE (email)
+);
+
+INSERT INTO users(name, email, password_hash, created_at)
+VALUES 
+    ('Abdullah Sheikh', 'abdullah.sheikh@example.com', 'hashed_password_011', '2024-03-15 14:30:00'),
+    ('Khadija Bibi', 'khadija.bibi@example.com', 'hashed_password_012', '2024-07-22 09:45:00'),
+    ('Ibrahim Qureshi', 'ibrahim.qureshi@example.com', 'hashed_password_013', '2024-01-10 16:20:00'),
+    ('Sofia Akhtar', 'sofia.akhtar@example.com', 'hashed_password_014', '2024-11-05 11:00:00'),
+    ('Yusuf Chaudhry', 'yusuf.chaudhry@example.com', 'hashed_password_015', '2024-06-18 20:15:00'),
+    ('Amna Javed', 'amna.javed@example.com', 'hashed_password_016', '2024-09-30 13:10:00'),
+    ('Hamza Butt', 'hamza.butt@example.com', 'hashed_password_017', '2024-02-27 07:50:00'),
+    ('Hina Saeed', 'hina.saeed@example.com', 'hashed_password_018', '2024-12-12 18:25:00'),
+    ('Tahir Mehmood', 'tahir.mehmood@example.com', 'hashed_password_019', '2024-04-03 22:35:00'),
+    ('Rabia Basri', 'rabia.basri@example.com', 'hashed_password_020', '2024-08-09 12:05:00'),
+    ('Salman Yousaf', 'salman.yousaf@example.com', 'hashed_password_021', '2024-01-05 08:15:00'),
+    ('Amina Zafar', 'amina.zafar@example.com', 'hashed_password_022', '2024-02-12 14:20:00'),
+    ('Haroon Tariq', 'haroon.tariq@example.com', 'hashed_password_023', '2024-03-25 19:30:00'),
+    ('Saima Parveen', 'saima.parveen@example.com', 'hashed_password_024', '2024-04-07 11:45:00'),
+    ('Faisal Shahzad', 'faisal.shahzad@example.com', 'hashed_password_025', '2024-05-19 16:50:00'),
+    ('Nadia Aslam', 'nadia.aslam@example.com', 'hashed_password_026', '2024-06-03 09:10:00'),
+    ('Imran Haider', 'imran.haider@example.com', 'hashed_password_027', '2024-07-28 22:00:00'),
+    ('Bushra Arif', 'bushra.arif@example.com', 'hashed_password_028', '2024-08-14 13:25:00'),
+    ('Kamran Mughal', 'kamran.mughal@example.com', 'hashed_password_029', '2024-09-09 17:40:00'),
+    ('Hafsa Naeem', 'hafsa.naeem@example.com', 'hashed_password_030', '2024-10-22 10:05:00'),
+    ('Asad Ullah', 'asad.ullah@example.com', 'hashed_password_031', '2024-11-01 15:15:00'),
+    ('Shazia Gul', 'shazia.gul@example.com', 'hashed_password_032', '2024-12-15 20:30:00'),
+    ('Rizwan Awan', 'rizwan.awan@example.com', 'hashed_password_033', '2024-01-18 12:55:00'),
+    ('Farah Deeba', 'farah.deeba@example.com', 'hashed_password_034', '2024-02-29 07:20:00'),
+    ('Zubair Khan', 'zubair.khan@example.com', 'hashed_password_035', '2024-03-10 18:45:00'),
+    ('Mehwish Riaz', 'mehwish.riaz@example.com', 'hashed_password_036', '2024-04-23 14:00:00'),
+    ('Arif Hussain', 'arif.hussain@example.com', 'hashed_password_037', '2024-05-06 21:10:00'),
+    ('Saba Qamar', 'saba.qamar@example.com', 'hashed_password_038', '2024-06-17 08:35:00'),
+    ('Waqas Jamil', 'waqas.jamil@example.com', 'hashed_password_039', '2024-07-04 16:25:00'),
+    ('Erum Naz', 'erum.naz@example.com', 'hashed_password_040', '2024-08-26 11:50:00'),
+    ('Taimoor Mirza', 'taimoor.mirza@example.com', 'hashed_password_041', '2024-09-13 19:05:00'),
+    ('Iqra Saleem', 'iqra.saleem@example.com', 'hashed_password_042', '2024-10-08 10:40:00'),
+    ('Adnan Siddique', 'adnan.siddique@example.com', 'hashed_password_043', '2024-11-20 15:55:00'),
+    ('Naima Khatoon', 'naima.khatoon@example.com', 'hashed_password_044', '2024-12-03 22:15:00'),
+    ('Sajid Rahim', 'sajid.rahim@example.com', 'hashed_password_045', '2024-01-27 09:30:00'),
+    ('Ayesha Farid', 'ayesha.farid@example.com', 'hashed_password_046', '2024-02-14 17:00:00'),
+    ('Luqman Hakim', 'luqman.hakim@example.com', 'hashed_password_047', '2024-03-31 12:20:00'),
+    ('Rukhsana Bano', 'rukhsana.bano@example.com', 'hashed_password_048', '2024-04-16 20:45:00'),
+    ('Muneeb Azhar', 'muneeb.azhar@example.com', 'hashed_password_049', '2024-05-25 14:10:00'),
+    ('Zara Hameed', 'zara.hameed@example.com', 'hashed_password_050', '2024-06-09 08:55:00'),
+    ('Shahid Afridi', 'shahid.afridi@example.com', 'hashed_password_051', '2024-07-12 16:30:00'),
+    ('Samina Baig', 'samina.baig@example.com', 'hashed_password_052', '2024-08-05 11:15:00'),
+    ('Omar Hayat', 'omar.hayat@example.com', 'hashed_password_053', '2024-09-27 19:50:00'),
+    ('Tahira Yasmeen', 'tahira.yasmeen@example.com', 'hashed_password_054', '2024-10-14 13:25:00'),
+    ('Junaid Akram', 'junaid.akram@example.com', 'hashed_password_055', '2024-11-07 09:40:00'),
+    ('Fiza Shoaib', 'fiza.shoaib@example.com', 'hashed_password_056', '2024-12-19 21:00:00'),
+    ('Khalid Mehmood', 'khalid.mehmood@example.com', 'hashed_password_057', '2024-01-12 15:05:00'),
+    ('Sadia Anwar', 'sadia.anwar@example.com', 'hashed_password_058', '2024-02-25 10:20:00'),
+    ('Ammar Niazi', 'ammar.niazi@example.com', 'hashed_password_059', '2024-03-08 18:35:00'),
+    ('Humaid Baloch', 'humaid.baloch@example.com', 'hashed_password_060', '2024-04-29 12:50:00'),
+    ('Noor ul Ain', 'noor.ulain@example.com', 'hashed_password_061', '2024-05-15 20:15:00'),
+    ('Rehan Shariq', 'rehan.shariq@example.com', 'hashed_password_062', '2024-06-22 09:25:00'),
+    ('Aisha Nawaz', 'aisha.nawaz@example.com', 'hashed_password_063', '2024-07-19 14:40:00'),
+    ('Saqib Zia', 'saqib.zia@example.com', 'hashed_password_064', '2024-08-11 22:05:00'),
+    ('Madiha Khalil', 'madiha.khalil@example.com', 'hashed_password_065', '2024-09-04 16:20:00'),
+    ('Danish Rafiq', 'danish.rafiq@example.com', 'hashed_password_066', '2024-10-26 11:55:00'),
+    ('Uzma Tariq', 'uzma.tariq@example.com', 'hashed_password_067', '2024-11-12 19:30:00'),
+    ('Shayan Malik', 'shayan.malik@example.com', 'hashed_password_068', '2024-12-08 08:45:00'),
+    ('Anum Shahid', 'anum.shahid@example.com', 'hashed_password_069', '2024-01-22 13:00:00'),
+    ('Zohaib Jatoi', 'zohaib.jatoi@example.com', 'hashed_password_070', '2024-02-09 17:25:00');
+
+
+
+
+
+
+----------------------------------------------------------------------------------------------------
+
+CREATE TABLE products (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    name NVARCHAR(255) NOT NULL,
+    description NVARCHAR(MAX),
+);
+
+
+INSERT INTO products (name, description)
+VALUES 
+    ('StreamHive', 'A buzzing hub of entertainment, StreamHive delivers curated movies, series, and documentaries straight to your screen, powered by intelligent recommendations and a sleek user interface.'),
+    ('BingeBox', 'Your one-stop destination for endless binge-worthy content across genres. BingeBox lets you dive into full seasons, cult classics, and exclusive originals with zero interruptions.'),
+    ('FlixNest', 'Settle in and get cozy with FlixNest — a digital haven for indie films, heartfelt dramas, and handpicked international gems.'),
+    ('ViewZone', 'Experience content without boundaries. ViewZone offers a global streaming experience with multilingual support, tailored watchlists, and cross-device syncing.'),
+    ('NovaPlay', 'Bringing a cosmic twist to streaming, NovaPlay features sci-fi, thrillers, and futuristic content that dares to go beyond the ordinary.'),
+    ('CineRush', 'Fast-paced and adrenaline-packed, CineRush caters to action lovers and thriller junkies, delivering high-octane entertainment on demand.'),
+    ('ZenoStream', 'For the thinkers, dreamers, and visionaries — ZenoStream is a premium platform for documentaries, experimental cinema, and insightful series.'),
+    ('EchoFlix', 'Let stories echo through your soul. EchoFlix focuses on emotionally rich content — from slow-burn romances to deeply human stories.'),
+    ('VibeCast', 'Match your mood with VibeCast. Whether you''re chilling, laughing, or soul-searching, this platform streams by vibes, not genres.'),
+    ('PixelPlay', 'Where animation comes alive. PixelPlay is dedicated to animated films, shorts, anime, and creative storytelling in every frame.'),
+    ('Flickaroo', 'Lighthearted and quirky, Flickaroo offers comedy, slice-of-life, and family-friendly entertainment that keeps things breezy.'),
+    ('WaveWatch', 'Ride the wave of culture with WaveWatch — a streaming service highlighting music performances, art films, and festival favorites.'),
+    ('Streamora', 'Elegance meets entertainment in Streamora. This premium service offers a boutique catalog of award-winning cinema and stylish series.'),
+    ('Moovy', 'Movies that move you. Moovy is a feel-good OTT platform that curates uplifting, motivational, and heartwarming stories.'),
+    ('ShowVerse', 'Step into the universe of shows. From fantasy epics to gritty crime sagas, ShowVerse is built for series lovers who crave immersive worlds.');
+--------------------------------------------------------------------------------
+
+
+CREATE TABLE plans (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    product_id INT,
+    name NVARCHAR(255) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    duration_days INT NOT NULL,
+    CONSTRAINT FK_plans_product_id FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+);
+
+
+INSERT INTO plans (product_id, name, price, duration_days) VALUES
+-- StreamHive
+(1, 'Weekly Plan', 3.49, 7),
+(1, 'Monthly Plan', 9.99, 30),
+(1, 'Yearly Plan', 99.99, 365),
+
+-- BingeBox
+(2, 'Weekly Plan', 2.99, 7),
+(2, 'Monthly Plan', 7.99, 30),
+(2, 'Yearly Plan', 79.99, 365),
+
+-- FlixNest
+(3, 'Weekly Plan', 1.99, 7),
+(3, 'Monthly Plan', 5.99, 30),
+(3, 'Yearly Plan', 59.99, 365),
+
+-- ViewZone
+(4, 'Weekly Plan', 2.49, 7),
+(4, 'Monthly Plan', 8.49, 30),
+(4, 'Yearly Plan', 84.99, 365),
+
+-- NovaPlay
+(5, 'Weekly Plan', 3.99, 7),
+(5, 'Monthly Plan', 10.99, 30),
+(5, 'Yearly Plan', 109.99, 365),
+
+-- CineRush
+(6, 'Weekly Plan', 2.49, 7),
+(6, 'Monthly Plan', 6.99, 30),
+(6, 'Yearly Plan', 69.99, 365),
+
+-- ZenoStream
+(7, 'Weekly Plan', 1.49, 7),
+(7, 'Monthly Plan', 4.99, 30),
+(7, 'Yearly Plan', 49.99, 365),
+
+-- EchoFlix
+(8, 'Weekly Plan', 1.99, 7),
+(8, 'Monthly Plan', 6.49, 30),
+(8, 'Yearly Plan', 64.99, 365),
+
+-- VibeCast
+(9, 'Weekly Plan', 2.49, 7),
+(9, 'Monthly Plan', 7.49, 30),
+(9, 'Yearly Plan', 74.99, 365),
+
+-- PixelPlay
+(10, 'Weekly Plan', 2.49, 7),
+(10, 'Monthly Plan', 6.99, 30),
+(10, 'Yearly Plan', 69.99, 365),
+
+-- Flickaroo
+(11, 'Weekly Plan', 1.99, 7),
+(11, 'Monthly Plan', 5.49, 30),
+(11, 'Yearly Plan', 54.99, 365),
+
+-- WaveWatch
+(12, 'Weekly Plan', 2.99, 7),
+(12, 'Monthly Plan', 8.99, 30),
+(12, 'Yearly Plan', 89.99, 365),
+
+-- Streamora
+(13, 'Weekly Plan', 3.99, 7),
+(13, 'Monthly Plan', 11.49, 30),
+(13, 'Yearly Plan', 114.99, 365),
+
+-- Moovy
+(14, 'Weekly Plan', 1.99, 7),
+(14, 'Monthly Plan', 5.99, 30),
+(14, 'Yearly Plan', 59.99, 365),
+
+-- ShowVerse
+(15, 'Weekly Plan', 2.99, 7),
+(15, 'Monthly Plan', 9.49, 30),
+(15, 'Yearly Plan', 94.99, 365);
+----------------------------------------------------------------------------------
+
+CREATE TABLE subscriptions (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    user_id INT,
+    plan_id INT,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    status NVARCHAR(50) DEFAULT 'active',
+    CONSTRAINT FK_subscriptions_user_id FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT FK_subscriptions_plan_id FOREIGN KEY (plan_id) REFERENCES plans(id) ON DELETE CASCADE
+);
+
+
+INSERT INTO subscriptions (user_id, plan_id, start_date, end_date, status)
+VALUES 
+    (1, 4, '2024-01-10', '2024-02-09', 'active'),   -- John Doe, StreamHive Monthly
+    (2, 5, '2024-02-15', '2025-02-14', 'active'),   -- Admin User, StreamHive Yearly
+    (3, 6, '2024-03-01', '2024-03-31', 'expired'),  -- Salman Yousaf, BingeBox Monthly
+    (4, 7, '2024-04-05', '2025-04-04', 'active'),   -- Amina Zafar, BingeBox Yearly
+    (5, 8, '2024-05-12', '2024-06-11', 'active'),   -- Haroon Tariq, FlixNest Monthly
+    (6, 9, '2024-06-20', '2025-06-19', 'canceled'), -- Saima Parveen, FlixNest Yearly
+    (7, 10, '2024-07-03', '2024-08-02', 'active'),  -- Faisal Shahzad, ViewZone Monthly
+    (8, 11, '2024-08-15', '2025-08-14', 'active'),  -- Nadia Aslam, ViewZone Yearly
+    (9, 12, '2024-09-01', '2024-09-30', 'expired'), -- Imran Haider, NovaPlay Monthly
+    (10, 13, '2024-10-10', '2025-10-09', 'active'), -- Bushra Arif, NovaPlay Yearly
+    (11, 14, '2024-11-05', '2024-12-05', 'active'), -- Kamran Mughal, CineRush Monthly
+    (12, 15, '2024-12-01', '2025-11-30', 'active'), -- Hafsa Naeem, CineRush Yearly
+    (13, 16, '2024-01-15', '2024-02-14', 'expired'),-- Asad Ullah, ZenoStream Monthly
+    (14, 17, '2024-02-20', '2025-02-19', 'active'), -- Shazia Gul, ZenoStream Yearly
+    (15, 18, '2024-03-10', '2024-04-09', 'active'), -- Rizwan Awan, EchoFlix Monthly
+    (16, 19, '2024-04-25', '2025-04-24', 'canceled'),-- Farah Deeba, EchoFlix Yearly
+    (17, 20, '2024-05-05', '2024-06-04', 'active'), -- Zubair Khan, VibeCast Monthly
+    (18, 21, '2024-06-12', '2025-06-11', 'active'), -- Mehwish Riaz, VibeCast Yearly
+    (19, 22, '2024-07-01', '2024-07-31', 'expired'),-- Arif Hussain, PixelPlay Monthly
+    (20, 23, '2024-08-10', '2025-08-09', 'active'), -- Saba Qamar, PixelPlay Yearly
+    (21, 24, '2024-09-15', '2024-10-15', 'active'), -- Waqas Jamil, Flickaroo Monthly
+    (22, 25, '2024-10-20', '2025-10-19', 'active'), -- Erum Naz, Flickaroo Yearly
+    (23, 26, '2024-11-01', '2024-12-01', 'active'), -- Taimoor Mirza, WaveWatch Monthly
+    (24, 27, '2024-12-05', '2025-12-04', 'active'), -- Iqra Saleem, WaveWatch Yearly
+    (25, 28, '2024-01-20', '2024-02-19', 'expired'),-- Adnan Siddique, Streamora Monthly
+    (26, 29, '2024-02-25', '2025-02-24', 'active'), -- Naima Khatoon, Streamora Yearly
+    (27, 30, '2024-03-15', '2024-04-14', 'active'), -- Sajid Rahim, Moovy Monthly
+    (28, 31, '2024-04-10', '2025-04-09', 'canceled'),-- Ayesha Farid, Moovy Yearly
+    (29, 32, '2024-05-25', '2024-06-24', 'active'), -- Luqman Hakim, ShowVerse Monthly
+    (30, 33, '2024-06-30', '2025-06-29', 'active'), -- Rukhsana Bano, ShowVerse Yearly
+    (31, 4, '2024-07-10', '2024-08-09', 'active'),  -- Muneeb Azhar, StreamHive Monthly
+    (32, 5, '2024-08-15', '2025-08-14', 'active'),  -- Zara Hameed, StreamHive Yearly
+    (33, 6, '2024-09-05', '2024-10-05', 'expired'), -- Shahid Afridi, BingeBox Monthly
+    (34, 7, '2024-10-12', '2025-10-11', 'active'),  -- Samina Baig, BingeBox Yearly
+    (35, 8, '2024-11-20', '2024-12-20', 'active'),  -- Omar Hayat, FlixNest Monthly
+    (36, 9, '2024-12-01', '2025-11-30', 'active'),   -- Tahira Yasmeen, FlixNest Yearly
+    (37, 10, '2024-01-05', '2024-02-04', 'expired'), -- Junaid Akram, ViewZone Monthly
+    (38, 11, '2024-02-10', '2025-02-09', 'active'),  -- Fiza Shoaib, ViewZone Yearly
+    (39, 12, '2024-03-20', '2024-04-19', 'active'),  -- Khalid Mehmood, NovaPlay Monthly
+    (40, 13, '2024-04-15', '2025-04-14', 'canceled'),-- Sadia Anwar, NovaPlay Yearly
+    (41, 14, '2024-05-10', '2024-06-09', 'active'),  -- Ammar Niazi, CineRush Monthly
+    (42, 15, '2024-06-25', '2025-06-24', 'active'),  -- Humaid Baloch, CineRush Yearly
+    (43, 16, '2024-07-15', '2024-08-14', 'expired'), -- Noor ul Ain, ZenoStream Monthly
+    (44, 17, '2024-08-20', '2025-08-19', 'active'),  -- Rehan Shariq, ZenoStream Yearly
+    (45, 18, '2024-09-10', '2024-10-10', 'active'),  -- Aisha Nawaz, EchoFlix Monthly
+    (46, 19, '2024-10-05', '2025-10-04', 'active'),  -- Saqib Zia, EchoFlix Yearly
+    (47, 20, '2024-11-15', '2024-12-15', 'active'),  -- Madiha Khalil, VibeCast Monthly
+    (48, 21, '2024-12-20', '2025-12-19', 'active'),  -- Danish Rafiq, VibeCast Yearly
+    (49, 22, '2024-01-25', '2024-02-24', 'expired'), -- Uzma Tariq, PixelPlay Monthly
+    (50, 23, '2024-02-28', '2025-02-27', 'active');  -- Shayan Malik, PixelPlay Yearly
+
+
+
+----------------------------------------------------------------------------------------------------------------
+
+CREATE TABLE payments (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    user_id INT,
+    subscription_id INT,
+    amount DECIMAL(10, 2),
+    method NVARCHAR(50),
+    status NVARCHAR(50) DEFAULT 'success',
+    timestamp DATETIME DEFAULT GETDATE(),
+    CONSTRAINT FK_payments_user_id FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT FK_payments_subscription_id FOREIGN KEY (subscription_id) REFERENCES subscriptions(id) ON DELETE NO ACTION
+);
+
+INSERT INTO payments (user_id, subscription_id, amount, method, status, timestamp)
+VALUES 
+    (1, 3, 8.99, 'credit_card', 'success', '2024-01-10 09:00:00'),   -- John Doe, StreamHive Monthly
+    (2, 4, 89.99, 'paypal', 'success', '2024-02-15 10:30:00'),       -- Admin User, StreamHive Yearly
+    (3, 5, 7.99, 'debit_card', 'failed', '2024-03-01 11:15:00'),      -- Salman Yousaf, BingeBox Monthly
+    (4, 6, 79.99, 'bank_transfer', 'success', '2024-04-05 12:45:00'), -- Amina Zafar, BingeBox Yearly
+    (5, 7, 6.99, 'credit_card', 'success', '2024-05-12 14:20:00'),    -- Haroon Tariq, FlixNest Monthly
+    (6, 8, 69.99, 'paypal', 'refunded', '2024-06-20 15:10:00'),       -- Saima Parveen, FlixNest Yearly
+    (7, 9, 9.99, 'debit_card', 'success', '2024-07-03 16:00:00'),     -- Faisal Shahzad, ViewZone Monthly
+    (8, 10, 99.99, 'credit_card', 'success', '2024-08-15 17:30:00'),  -- Nadia Aslam, ViewZone Yearly
+    (9, 11, 8.49, 'paypal', 'failed', '2024-09-01 18:45:00'),         -- Imran Haider, NovaPlay Monthly
+    (10, 12, 84.99, 'bank_transfer', 'success', '2024-10-10 19:20:00'),-- Bushra Arif, NovaPlay Yearly
+    (11, 13, 7.49, 'credit_card', 'success', '2024-11-05 20:00:00'),  -- Kamran Mughal, CineRush Monthly
+    (12, 14, 74.99, 'debit_card', 'success', '2024-12-01 21:15:00'),  -- Hafsa Naeem, CineRush Yearly
+    (13, 15, 10.99, 'paypal', 'failed', '2024-01-15 08:30:00'),       -- Asad Ullah, ZenoStream Monthly
+    (14, 16, 109.99, 'credit_card', 'success', '2024-02-20 09:45:00'),-- Shazia Gul, ZenoStream Yearly
+    (15, 17, 6.49, 'bank_transfer', 'success', '2024-03-10 10:00:00'),-- Rizwan Awan, EchoFlix Monthly
+    (16, 18, 64.99, 'debit_card', 'refunded', '2024-04-25 11:20:00'), -- Farah Deeba, EchoFlix Yearly
+    (17, 19, 5.99, 'credit_card', 'success', '2024-05-05 12:40:00'),  -- Zubair Khan, VibeCast Monthly
+    (18, 20, 59.99, 'paypal', 'success', '2024-06-12 13:55:00'),      -- Mehwish Riaz, VibeCast Yearly
+    (19, 21, 7.99, 'debit_card', 'failed', '2024-07-01 14:30:00'),    -- Arif Hussain, PixelPlay Monthly
+    (20, 22, 79.99, 'credit_card', 'success', '2024-08-10 15:00:00'), -- Saba Qamar, PixelPlay Yearly
+    (21, 23, 5.49, 'bank_transfer', 'success', '2024-09-15 16:10:00'),-- Waqas Jamil, Flickaroo Monthly
+    (22, 24, 54.99, 'paypal', 'success', '2024-10-20 17:25:00'),      -- Erum Naz, Flickaroo Yearly
+    (23, 25, 8.99, 'credit_card', 'success', '2024-11-01 18:40:00'),  -- Taimoor Mirza, WaveWatch Monthly
+    (24, 26, 89.99, 'debit_card', 'success', '2024-12-05 19:55:00'),  -- Iqra Saleem, WaveWatch Yearly
+    (25, 27, 11.99, 'paypal', 'failed', '2024-01-20 20:30:00'),       -- Adnan Siddique, Streamora Monthly
+    (26, 28, 119.99, 'credit_card', 'success', '2024-02-25 21:00:00'),-- Naima Khatoon, Streamora Yearly
+    (27, 29, 6.99, 'bank_transfer', 'success', '2024-03-15 08:15:00'),-- Sajid Rahim, Moovy Monthly
+    (28, 30, 69.99, 'debit_card', 'refunded', '2024-04-10 09:30:00'), -- Ayesha Farid, Moovy Yearly
+    (29, 31, 9.49, 'credit_card', 'success', '2024-05-25 10:45:00'),  -- Luqman Hakim, ShowVerse Monthly
+    (30, 32, 94.99, 'paypal', 'success', '2024-06-30 11:00:00'),      -- Rukhsana Bano, ShowVerse Yearly
+    (31, 33, 8.99, 'debit_card', 'success', '2024-07-10 12:20:00'),   -- Muneeb Azhar, StreamHive Monthly
+    (32, 34, 89.99, 'credit_card', 'success', '2024-08-15 13:40:00'), -- Zara Hameed, StreamHive Yearly
+    (33, 35, 7.99, 'paypal', 'failed', '2024-09-05 14:55:00'),        -- Shahid Afridi, BingeBox Monthly
+    (34, 36, 79.99, 'bank_transfer', 'success', '2024-10-12 15:10:00'),-- Samina Baig, BingeBox Yearly
+    (35, 37, 6.99, 'credit_card', 'success', '2024-11-20 16:25:00'),  -- Omar Hayat, FlixNest Monthly
+    (36, 38, 69.99, 'debit_card', 'success', '2024-12-01 17:40:00'),  -- Tahira Yasmeen, FlixNest Yearly
+    (37, 39, 9.99, 'paypal', 'failed', '2024-01-05 18:00:00'),        -- Junaid Akram, ViewZone Monthly
+    (38, 40, 99.99, 'credit_card', 'success', '2024-02-10 19:15:00'), -- Fiza Shoaib, ViewZone Yearly
+    (39, 41, 8.49, 'bank_transfer', 'success', '2024-03-20 20:30:00'),-- Khalid Mehmood, NovaPlay Monthly
+    (40, 42, 84.99, 'debit_card', 'refunded', '2024-04-15 21:45:00'), -- Sadia Anwar, NovaPlay Yearly
+    (41, 43, 7.49, 'credit_card', 'success', '2024-05-10 08:00:00'),  -- Ammar Niazi, CineRush Monthly
+    (42, 44, 74.99, 'paypal', 'success', '2024-06-25 09:20:00'),      -- Humaid Baloch, CineRush Yearly
+    (43, 45, 10.99, 'debit_card', 'success', '2024-07-15 10:40:00'),  -- Noor ul Ain, ZenoStream Monthly
+    (44, 46, 109.99, 'credit_card', 'success', '2024-08-20 11:55:00'),-- Rehan Shariq, ZenoStream Yearly
+    (45, 47, 6.49, 'bank_transfer', 'success', '2024-09-10 12:10:00'),-- Aisha Nawaz, EchoFlix Monthly
+    (46, 48, 64.99, 'paypal', 'success', '2024-10-05 13:25:00'),      -- Saqib Zia, EchoFlix Yearly
+    (47, 49, 5.99, 'credit_card', 'success', '2024-11-15 14:40:00'),  -- Madiha Khalil, VibeCast Monthly
+    (48, 50, 59.99, 'debit_card', 'success', '2024-12-20 15:00:00'); -- Danish Rafiq, VibeCast Yearly
+
+
+
+-------------------------------------------------------------------------------------------------------------------------
+
+
+CREATE TABLE activity_logs (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    user_id INT,
+    action NVARCHAR(MAX) NOT NULL,
+    timestamp DATETIME DEFAULT GETDATE(),
+    CONSTRAINT FK_activity_logs_user_id FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+--------------------------------------------------------------------------------------------------------------------------------
+-- Support Tickets Table
+CREATE TABLE support_tickets (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    user_id INT,
+    subject NVARCHAR(255) NOT NULL,
+    message NVARCHAR(MAX) NOT NULL,
+    status NVARCHAR(50) DEFAULT 'open' CHECK (status IN ('open', 'in_progress', 'closed')),
+    created_at DATETIME DEFAULT GETDATE(),
+    CONSTRAINT FK_support_tickets_user_id FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+
+
+
+
+
+
+
